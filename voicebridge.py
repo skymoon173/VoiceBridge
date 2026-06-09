@@ -22,6 +22,7 @@ SAMPLE_RATE = 16_000
 CHANNELS = 1
 HOTKEY = keyboard.Key.f8
 CONFIG_PATH = Path.home() / ".voicebridge.json"
+LOCAL_MODELS_PATH = Path.home() / ".cache" / "voicebridge" / "models"
 
 
 class VoiceBridge:
@@ -236,10 +237,12 @@ class VoiceBridge:
             selected_device = "cuda"
         compute_type = "float16" if selected_device == "cuda" else "int8"
         key = f"{settings['model']}:{selected_device}:{compute_type}"
+        local_model = LOCAL_MODELS_PATH / settings["model"]
+        model_source = str(local_model) if (local_model / "model.bin").exists() else settings["model"]
         if self.model is None or self.model_key != key:
             try:
                 self.model = WhisperModel(
-                    settings["model"],
+                    model_source,
                     device=selected_device,
                     compute_type=compute_type,
                 )
@@ -251,7 +254,7 @@ class VoiceBridge:
                 compute_type = "int8"
                 key = f"{settings['model']}:{selected_device}:{compute_type}"
                 self.model = WhisperModel(
-                    settings["model"],
+                    model_source,
                     device=selected_device,
                     compute_type=compute_type,
                 )

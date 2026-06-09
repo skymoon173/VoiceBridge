@@ -6,6 +6,7 @@ VoiceBridge uses the following third-party packages:
 | --- | --- | --- |
 | faster-whisper | 1.1.1 | MIT |
 | CTranslate2 | 4.8.0 | MIT |
+| ModelScope | 1.37.1 | Apache-2.0 |
 | sounddevice | 0.5.1 | MIT |
 | pynput | 1.7.7 | LGPL-3.0 |
 | NumPy | 1.26 or later | BSD-3-Clause |
