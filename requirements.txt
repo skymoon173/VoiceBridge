@@ -1,0 +1,5 @@
+faster-whisper==1.1.1
+numpy>=1.26,<3
+pynput==1.7.7
+requests==2.32.5
+sounddevice==0.5.1
