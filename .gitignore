@@ -6,3 +6,8 @@ dist/
 *.spec
 .idea/
 .vscode/
+logs/
+release/
+VoiceBridge-Windows/
+VoiceBridge-Windows.zip
+download_model.log
