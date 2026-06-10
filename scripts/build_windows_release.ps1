@@ -1,6 +1,6 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $python = Join-Path $root ".venv\Scripts\python.exe"
 $dist = Join-Path $root "dist"
 $release = Join-Path $root "release"
@@ -18,11 +18,11 @@ try {
 
     & $python -m PyInstaller --noconfirm --clean --windowed --name VoiceBridge `
         --collect-all opencc --collect-all faster_whisper --collect-all ctranslate2 `
-        --hidden-import sounddevice --hidden-import pynput voicebridge.py
+        --hidden-import sounddevice --hidden-import pynput src\voicebridge.py
     if ($LASTEXITCODE -ne 0) { throw "VoiceBridge EXE build failed." }
 
     & $python -m PyInstaller --noconfirm --clean --console --name VoiceBridge-Model-Downloader `
-        --collect-all modelscope --hidden-import requests download_model.py
+        --collect-all modelscope --hidden-import requests src\download_model.py
     if ($LASTEXITCODE -ne 0) { throw "Model downloader EXE build failed." }
 
     if (Test-Path -LiteralPath $package) {
@@ -57,3 +57,4 @@ pause
 } finally {
     Pop-Location
 }
+
